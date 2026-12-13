@@ -256,7 +256,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Version 1.kicad_pro",
+    "filename": "Version_2.0.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -411,18 +411,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "Version 1.kicad_sch",
-        "name": "Root",
+        "filename": "Version_2.0.kicad_sch",
+        "name": "Version_2.0",
         "uuid": "26261c1f-51cf-4584-b93c-8214dc26dde4"
       }
     ],
-    "used_designators": "U1,C1-8,#FLG1,R1-9,#PWR1-9,SW1-2",
+    "used_designators": "U1,C1-8,J1-6,#FLG1,R1-9,#PWR1-17,SW1-2",
     "variants": []
   },
   "sheets": [
     [
       "26261c1f-51cf-4584-b93c-8214dc26dde4",
-      "Root"
+      "Version_2.0"
     ]
   ],
   "text_variables": {},
