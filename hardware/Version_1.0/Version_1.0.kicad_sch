@@ -1783,6 +1783,12 @@
 		(uuid "284119f7-9730-44d4-b369-a91fc8757af0")
 	)
 	(junction
+		(at 66.04 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2e758fff-015d-4e87-9a13-f5b33b5db1b3")
+	)
+	(junction
 		(at 66.04 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2050,6 +2056,16 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 63.5) (xy 66.04 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7f01acc-c41e-4bee-a041-6f9839ff1325")
+	)
+	(wire
+		(pts
 			(xy 149.86 44.45) (xy 149.86 45.72)
 		)
 		(stroke
@@ -2090,7 +2106,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 66.04) (xy 66.04 60.96)
+			(xy 66.04 66.04) (xy 66.04 63.5)
 		)
 		(stroke
 			(width 0)
@@ -3098,6 +3114,85 @@
 			(project "Version_1.0"
 				(path "/26261c1f-51cf-4584-b93c-8214dc26dde4"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 66.04 63.5 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2f38082a-b13d-4deb-ab88-0eacf9f0f673")
+		(property "Reference" "#PWR03"
+			(at 59.69 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 63.4999 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 66.04 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c6927cb-baec-4b50-8883-c72794bfbf2f")
+		)
+		(instances
+			(project "Version_1.0"
+				(path "/26261c1f-51cf-4584-b93c-8214dc26dde4"
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -5790,84 +5885,6 @@
 			(project "Version_1.0"
 				(path "/26261c1f-51cf-4584-b93c-8214dc26dde4"
 					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 66.04 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "fcf75d61-f212-4637-b248-72b7ee6cce5d")
-		(property "Reference" "#PWR03"
-			(at 66.04 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 66.04 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 66.04 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 66.04 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "62d0df99-feb3-4c33-b574-0cd789316a48")
-		)
-		(instances
-			(project "Version_1.0"
-				(path "/26261c1f-51cf-4584-b93c-8214dc26dde4"
-					(reference "#PWR03")
 					(unit 1)
 				)
 			)
