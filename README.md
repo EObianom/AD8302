@@ -1,28 +1,39 @@
-# AD8302 RF/IF Gain & Phase Detector Suite
+# AD8302 RF/IF Gain & Phase Detector — Reference Designs
 
-A compact RF measurement suite featuring lightweight C++ starter code and three KiCad PCB hardware revisions (`Version_1.0`, `Version_2.0`, and `Version_3.0`) for the Analog Devices AD8302 broadband RF/IF gain and phase detector (LF to 2.7 GHz). Small in size, deliberate in design, and ready for seamless integration into vector network analyzers (VNAs), SWR meters, and RF test benches.
+Reference schematics and starter code for the Analog Devices AD8302 broadband RF/IF gain and phase detector (LF to 2.7 GHz), in three versions that streamline the design from a full evaluation breakout to a digital SPI readout. Shared for adapting into your own designs — VNAs, SWR meters, RF test benches, and similar measurement front ends.
 
-## Hardware Versions & How to Use Them
+> **Status:** Reference schematics for adaptation into your own design. PCB layout for Version 3.0 is in progress; these are not yet fabrication-ready boards.
 
-All KiCad project files are organized under `hardware/` across three distinct revisions tailored to different interfacing and filtering needs:
+## The three versions
 
-### `hardware/Version_1.0` — Analog Devices Reference Evaluation Design (Full Breakout)
-- **Hardware Setup:** Follows the standard Analog Devices evaluation board topology with a 7-pin header (Conn_01x07) exposing all analog measurement, reference, and setpoint pins (MSET, PSET, VMAG, VPHS, VREF, VCC, GND) alongside dual coaxial RF inputs (INPA, INPB).
-- **Use Case:** General-purpose RF evaluation supporting open-loop measurement, closed-loop controller mode, or level/phase comparator operation via external jumpering or DAC control on MSET/PSET.
+All KiCad projects live under `hardware/`.
 
-### `hardware/Version_2.0` — Dedicated Gain & Phase Measurement Board (47 kHz Filtered Analog Output)
-- **Hardware Setup:** Pre-configured in gain and phase measurement mode (MSET tied to VMAG, PSET tied to VPHS) with filter capacitors on pins 8 (PFLT) and 14 (MFLT) to limit output bandwidth to 47 kHz, routed to a compact 4-pin analog header (Conn_01x04).
-- **Use Case:** Low-noise direct connection to a microcontroller's internal ADC (such as ESP32, STM32, or Arduino) for clean, alias-free magnitude and phase measurements without external feedback wiring.
+### `hardware/Version_1.0` — Full breakout (evaluation style)
+- Follows the Analog Devices evaluation board topology.
+- 7-pin header exposing MSET, PSET, VMAG, VPHS, VREF, VCC and GND, plus dual coaxial RF inputs (INPA, INPB).
+- For general-purpose evaluation: open-loop measurement, or controller/comparator operation by driving MSET/PSET externally.
 
-### `hardware/Version_3.0` — SPI Digital Measurement Board with On-Board MCP3202 12-Bit ADC
-- **Hardware Setup:** Combines the 47 kHz bandwidth-limited gain & phase measurement configuration with an on-board Microchip MCP3202 12-bit, 2-channel SPI ADC (CH0 and CH1 sampling VMAG and VPHS), exposed over a 6-pin SPI header (Conn_01x06).
-- **Use Case:** High-precision, noise-immune digital readout over SPI (CS, CLK, DIN, DOUT, VCC, GND) — eliminating long analog jumper wires and avoiding the non-linearity of built-in microcontroller ADCs.
+### `hardware/Version_2.0` — Filtered analog output
+- Pre-configured in measurement mode (MSET tied to VMAG, PSET tied to VPHS).
+- Filter capacitors on MFLT/PFLT limit output bandwidth to ~47 kHz.
+- 4-pin analog header (VCC, GND, VMAG, VPHS) for direct connection to a microcontroller ADC (ESP32, STM32, Arduino).
 
-## Starter Code by Version
+### `hardware/Version_3.0` — SPI digital output with on-board ADC
+- Version 2.0 measurement configuration plus an on-board Microchip MCP3202 12-bit, 2-channel SPI ADC sampling VMAG and VPHS.
+- 6-pin SPI header (CS, CLK, DIN, DOUT, VCC, GND).
+- Digital readout avoids long analog runs and the non-linearity of built-in microcontroller ADCs.
 
-### 1. Version 1.0 Starter Code — Evaluation Board (Measurement & Controller Mode)
+## How the measurements work
 
-Use this sketch with Version 1.0 (Conn_01x07). Tie MSET to VMAG and PSET to VPHS for standard measurement, or drive MSET/PSET via DAC for closed-loop setpoint control:
+- **Gain:** VMAG is centred at 0.9 V for 0 dB, scaling at 30 mV/dB over roughly −30 dB to +30 dB.
+- **Phase:** VPHS is centred at 0.9 V for 90°, scaling at 10 mV/degree over 0° to 180° (unsigned — the AD8302 does not report phase sign).
+- **Inputs:** INPA/INPB are AC-coupled and terminated in 50 Ω (52.3 Ω in these schematics); keep input levels within the AD8302's −60 to 0 dBm range.
+
+## Starter code
+
+Arduino/C++ sketches for each version are included below. They convert VMAG/VPHS readings to gain (dB) and phase (degrees) using the scaling above.
+
+### Version 1.0 — analog readout (7-pin header)
 
 ```cpp
 #include <Arduino.h>
@@ -56,9 +67,7 @@ void loop() {
 }
 ```
 
-### 2. Version 2.0 Starter Code — 47 kHz Filtered Analog Measurement (Conn_01x04)
-
-Use this sketch with Version 2.0, where MSET/PSET are already configured for measurement mode and output bandwidth is filtered to 47 kHz on the 4-pin header (VCC, GND, VMAG, VPHS):
+### Version 2.0 — filtered analog readout (4-pin header)
 
 ```cpp
 #include <Arduino.h>
@@ -90,9 +99,7 @@ void loop() {
 }
 ```
 
-### 3. Version 3.0 Starter Code — On-Board MCP3202 12-Bit SPI ADC (Conn_01x06)
-
-Use this sketch with Version 3.0 to read CH0 and CH1 directly from the on-board MCP3202 over SPI (CS, SCK, MOSI, MISO, VDD, GND):
+### Version 3.0 — MCP3202 SPI readout (6-pin header)
 
 ```cpp
 #include <Arduino.h>
@@ -137,18 +144,16 @@ void loop() {
 }
 ```
 
-## Hardware Design Files (KiCad)
+## Design files
 
-Complete KiCad 10.0 schematics, PCB layouts, project files, and design rules are organized by revision inside `hardware/`:
+| Directory | Contents |
+| :--- | :--- |
+| `hardware/Version_1.0/` | KiCad schematic — full breakout, 7-pin header |
+| `hardware/Version_2.0/` | KiCad schematic — 47 kHz filtered analog output, 4-pin header |
+| `hardware/Version_3.0/` | KiCad schematic — MCP3202 SPI ADC, 6-pin header; layout in progress |
 
-| Directory | Contents | Description |
-| :--- | :--- | :--- |
-| `hardware/Version_1.0/` | `Version_1.0.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad_dru` | Analog Devices reference evaluation board layout with Conn_01x07 |
-| `hardware/Version_2.0/` | `Version_2.0.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad_dru` | Measurement mode with 47 kHz bandwidth capacitors on pins 8 & 14 and Conn_01x04 |
-| `hardware/Version_3.0/` | `Version_3.0.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad_dru` | 47 kHz measurement mode + on-board MCP3202 12-bit SPI ADC with Conn_01x06 |
-
-> **Note:** Custom KiCad footprints and symbols used across these revisions are maintained in the companion [KiCAD_Footprints_and_Symbols](https://github.com/EObianom/KiCAD_Footprints_and_Symbols) repository.
+Custom KiCad symbols and footprints used in these designs are maintained in the companion [KiCAD_Footprints_and_Symbols](https://github.com/EObianom/KiCAD_Footprints_and_Symbols) repository.
 
 ## License
 
-Free to use, modify, and distribute in both open-source and commercial applications under the MIT License.
+MIT — free to use, modify and distribute, including commercially.
